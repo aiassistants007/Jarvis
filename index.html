@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis: your AI assistant for Windows</title>
+<meta name="description" content="Jarvis is a free voice assistant for Windows that runs on your own PC.">
+<style>
+  :root { --bg: #05070a; --card: #0c1118; --line: #1b2533; --text: #e6edf5; --dim: #9aa8b8; --blue: #4fb3ff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.65 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 56px 22px 40px; }
+  .orb { width: 72px; height: 72px; border-radius: 50%; margin-bottom: 22px;
+         background: radial-gradient(circle at 50% 50%, #ffffff 0, #9fd8ff 14%, #2a8cff 38%, rgba(42,140,255,0.15) 64%, transparent 72%); }
+  h1 { font-size: 2.3rem; line-height: 1.2; margin: 0 0 12px; }
+  h1 span { color: var(--blue); }
+  h2 { font-size: 1.25rem; margin: 40px 0 12px; }
+  p { margin: 0 0 14px; color: var(--dim); }
+  .lead { font-size: 1.15rem; color: var(--text); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .card b { display: block; margin-bottom: 6px; color: var(--text); }
+  .card p { margin: 0; font-size: 0.95rem; }
+  a { color: var(--blue); }
+  .note { background: var(--card); border-left: 3px solid var(--blue); border-radius: 8px; padding: 14px 18px; }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--dim); }
+  footer a { margin-right: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="orb" aria-hidden="true"></div>
+  <h1>Jarvis: your <span>AI assistant</span> for Windows</h1>
+  <p class="lead">Jarvis is a free voice assistant that runs on your own Windows PC. Talk to it in English or
+     Hinglish, and it answers, opens your apps and websites, and helps with everyday tasks.</p>
+
+  <h2>What Jarvis does</h2>
+  <div class="grid">
+    <div class="card"><b>Talk naturally</b><p>Say "Hey Jarvis" and speak in English or Hinglish. Jarvis answers out loud.</p></div>
+    <div class="card"><b>Knows your voice</b><p>It learns your voice on your PC, so it can tell you apart from other people.</p></div>
+    <div class="card"><b>Works on your PC</b><p>Open apps and websites, play songs on YouTube in your browser, search the web.</p></div>
+    <div class="card"><b>Pick a character</b><p>Choose Jarvis, Ultron or Lucia. Each one has its own voice and style.</p></div>
+  </div>
+
+  <h2>Your data stays on your PC</h2>
+  <p>Jarvis has no server of its own and no account with us. Your settings, your voiceprint and your keys stay
+     on your computer. To answer questions, Jarvis uses Google Gemini with your own free API key.</p>
+
+  <h2>Sign in with Google (optional)</h2>
+  <div class="note">
+    <p style="margin:0">During setup you can sign in with your Google account. Jarvis then reads only your
+       <b>name, email address and profile photo</b>, to greet you and show who is signed in. It does not read
+       your Gmail, Drive, YouTube or contacts through this sign-in, and it keeps no Google sign-in token.
+       Details are in the <a href="privacy.html">Privacy Policy</a>.</p>
+  </div>
+
+  <footer>
+    <a href="privacy.html">Privacy Policy</a>
+    <span>Contact: <a href="mailto:aiassistants@gmail.com">aiassistants@gmail.com</a></span>
+    <p style="margin-top:12px">&copy; 2026 Jarvis Team. Jarvis is an independent project and is not
+       affiliated with Google.</p>
+  </footer>
+</div>
+</body>
+</html>
