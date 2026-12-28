@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com">
+<title>Ai Office: new PIN</title>
+<!-- The page behind Allow and Deny in the mail (online/allow-mail/Code.gs). What it needs stands after the # of its
+     address, which the browser sends to nobody: a = Allow or Deny, n = the number, t = the key of this one question. -->
+<style>
+  :root { --bg: #05070a; --card: #0c1118; --line: #1b2533; --text: #e6edf5; --dim: #a7b4c3; --blue: #4fb3ff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px; background: radial-gradient(circle at 50% 18%, #0d2238, var(--bg) 62%); color: var(--text);
+         font: 17px/1.55 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  main { width: 100%; max-width: 400px; padding: 30px 24px 26px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); text-align: center; box-shadow: 0 0 60px -22px #2a8cff; }
+  .name { color: var(--blue); font-weight: 600; font-size: 15px; letter-spacing: .4px; }
+  h1 { font-size: 1.5rem; line-height: 1.25; margin: 10px 0 8px; }
+  p { margin: 0; color: var(--dim); }
+  .n { font-size: 74px; line-height: 1; font-weight: 700; color: #fff; text-shadow: 0 0 26px #2a8cff; margin: 24px 0 22px; }
+  button { width: 100%; min-height: 54px; margin-top: 12px; border-radius: 13px; border: 1px solid #2a8cff; background: #1f7fe0; color: #fff; font: 600 18px "Segoe UI", system-ui, Roboto, Arial, sans-serif; }
+  button.no { background: none; border-color: #5c3a3a; color: #ffb3ab; }
+  button:disabled { opacity: .5; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="name">Ai Office</div>
+  <h1 id="head" role="status">One moment…</h1>
+  <p id="text"></p>
+  <div class="n" id="number" hidden></div>
+  <button id="yes" hidden>Allow a new PIN</button>
+  <button id="no" class="no" hidden>No, that isn’t me</button>
+  <button id="again" hidden>Try again</button>
+</main>
+<script>
+'use strict';
+const SCRIPT = 'https://script.google.com/macros/s/AKfycbwC1P258DbJjslyp8BBn7BSbQT1DVYsjDb5DMwjo8nFaxnN_3xk8QWvcjrWOn9qz7ip/exec';
+const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.hash.slice(1));
+const token = /^[0-9a-f]{64}$/.test(q.get('t') || '') ? q.get('t') : '', number = /^[1-9]\d$/.test(q.get('n') || '') ? q.get('n') : '';
+const SAYS = {
+  yes: ['Allowed', 'Now choose a new PIN on your PC.'],
+  no: ['Denied', 'Nothing changes: your PIN stays as it is, and nobody gets in.'],
+  over: ['This is over', 'The question was answered already, cancelled on the PC, or it is older than 10 minutes. If you still need a new PIN, press “Forgot?” once more.'],
+};
+function show(head, text, ...buttons) {
+  $('head').textContent = head; $('text').textContent = text;
+  for (const b of ['yes', 'no', 'again']) { $(b).hidden = !buttons.includes(b); $(b).disabled = false; }
+  $('number').hidden = !buttons.includes('yes');
+}
+/** Without cookies: which Google accounts this phone is signed in with doesn't matter. */
+async function send(body) {
+  for (let i = 0; ; i++) {
+    try {
+      const r = await fetch(SCRIPT, { method: 'POST', credentials: 'omit', redirect: 'follow', body: JSON.stringify({ ...body, token }) });
+      const a = await r.json(); if (!a.ok) throw new Error(a.why); return a.state;
+    } catch (e) { if (i >= 2) throw e; await new Promise((ok) => setTimeout(ok, 700 * (i + 1))); }
+  }
+}
+async function go(what, wait) {
+  for (const b of ['yes', 'no', 'again']) $(b).disabled = true; if (wait) $('head').textContent = wait;
+  try {
+    const state = await what();
+    if (SAYS[state]) return show(...SAYS[state]);
+    $('number').textContent = number; show('Is this number on your lock?', 'Somebody pressed “Forgot?” on the lock of your PC.', 'yes', 'no');
+  } catch (e) { show('No connection', 'The answer didn’t get through. Is your phone online?', 'again'); $('again').onclick = () => go(what, 'One moment…'); }
+}
+const answer = (yes) => send({ do: 'answer', yes });
+$('yes').onclick = () => go(() => answer(true), 'One moment…'); $('no').onclick = () => go(() => answer(false), 'One moment…');
+if (!token || !number) show(...SAYS.over); else if (q.get('a') === '0') go(() => answer(false)); else go(() => send({ do: 'see' }));
+</script>
+</body>
+</html>
