@@ -25,7 +25,7 @@
 <body>
 <div class="wrap">
   <h1>Jarvis Privacy Policy</h1>
-  <p class="date">Last updated: 29 December 2026</p>
+  <p class="date">Last updated: 30 December 2026</p>
 
   <div class="short">
     <p><b>The short version</b></p>
@@ -95,12 +95,18 @@
         connected, not whether you wear them. Their names and your answer stay on your PC.</li>
     <li>To recognise you, Jarvis keeps a <b>voiceprint</b> on your PC. It is a list of numbers made from your voice,
         not a recording. Your recordings are not kept.</li>
+    <li>If you have recorded your voice, your PC also <b>compares each sentence of a talk with it</b>, to notice when somebody else speaks.
+        That person is asked who they are and is told nothing about you. The comparing happens on your PC only. Your
+        voiceprint gets better with your own sentences; of other people's voices nothing is kept. In Settings, under Security, you can
+        turn this off or delete your voiceprint.</li>
   </ul>
 
   <h2>5. What it remembers, and reminders</h2>
   <ul>
     <li>So that it knows you next time, Jarvis keeps what matters from your talks: for example your work, your family and
         friends, what you like and what you plan. It also keeps the last lines of the talk.</li>
+    <li>It also learns <b>how you speak</b>: your own words, what is often heard wrongly, how you put things, and how long you
+        pause. For the notes about this, Google Gemini reads the last lines of the talk.</li>
     <li>This is saved <b>on your PC only</b>. When you talk, it goes to Google Gemini together with what you say, because the
         answer needs it. We never get it.</li>
     <li>A PIN, a password or the number of a card is not meant to be kept: Jarvis filters them out. Please don't say them all the
@@ -127,9 +133,26 @@
         copies, moves or deletes them, and makes new folders and new text files with what you dictate. It asks you before it moves or deletes something, and what is
         deleted goes into the Recycle Bin. It leaves alone the files of Windows, of your programs and of Jarvis itself.
         Google Gemini gets the names of the files that were found, their folder and their date, so that it can talk with
-        you about them. <b>It never gets what is in a file</b>, and Jarvis doesn't upload any file. Only when you ask for duplicate files, or for pictures that look alike,
-          does Jarvis compare what is in your files; that happens on your PC, and nothing of it is kept or sent anywhere. File
+        you about them. If you ask for duplicate files, or for pictures that look alike,
+        Jarvis compares what is in your files; that happens on your PC, and nothing of it is kept or sent anywhere. File
         names are not written to the app's log.</li>
+    <li><b>Reading a file:</b> if you ask Jarvis to read a file, or ask something about what is in it (a PDF, a Word, Excel,
+        PowerPoint or text file, or a picture), <b>the content of that one file is sent to Google Gemini</b> together with your question, with
+        your own API key, to get the answer. Jarvis never does this by itself, and never with a file you didn't ask about.
+        On a free key Google may use this content to improve its products (see 7), so please think twice before you
+        have very private papers read, such as an identity card or bank papers. Files that hold passwords or keys are not read,
+        and a password that Jarvis finds in the text of another file is taken out before it is sent; on a picture or a scan it can't
+        see that beforehand. Jarvis keeps the content in the memory of your PC until 15 minutes after your last question about it,
+        and doesn't save it. The last lines of a talk, with what was answered, are kept on your PC (see 5). What is in a file is never written to the app's log.</li>
+    <li><b>Making a file:</b> if you ask Jarvis to write a PDF, Word or Excel file (an application, a CV, a list of what you spent), Google
+        Gemini writes the text, with your own API key. For that it gets your order, the last lines of the talk, the name you gave yourself, what
+        Jarvis remembers about you (see 5), and <b>the content of the files you name for it</b>, under the same rules as for reading. If you change the
+        file by talking, its text goes there again. If a file only becomes another kind, as it is (pictures into one PDF, PDFs
+        joined, a Word file as a PDF), that normally happens on your PC and nothing is sent; only if your PC can't do it, for example to make a Word file
+        of a PDF, Gemini gets the content to write it out. The finished file is saved on your PC only. What it was made of stays in the memory of your PC for 30 minutes, so
+        that you can still change it, and goes earlier when the PC is locked. Neither its name nor its text is written to the app's log.</li>
+    <li><b>The orb:</b> if you turn it on, a small orb at the edge of your screen shows what is being said while the app is minimized. It is
+        only drawn on your screen, and screen sharing and recordings leave it out.</li>
     <li><b>Screenshots</b> are saved in your Pictures folder and stay on your PC. Jarvis doesn't send them anywhere.</li>
     <li><b>Searches:</b> if you ask for a song or a video, your PC looks for it on YouTube with the words you said and opens it in
         your browser. If you ask to search on a website, your browser opens that website with your words.</li>
@@ -141,7 +164,7 @@
   <ul>
     <li><b>Google Gemini</b>, with your own API key: what you say (your voice) or type to Jarvis, and the context it
         needs, goes to Google to get the answer. The context includes what Jarvis remembers about you and your reminders
-        (see 5). Google's
+        (see 5), and a file if you ask to have it read or to have something written from it (see 6). Google's
         <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a> apply. On the free tier Google may use
         this content to improve its products, so please don't share private information with Jarvis on a free key.
         If you use an offline model on your PC (Ollama) instead, this text stays on your PC.</li>
