@@ -25,7 +25,7 @@
 <body>
 <div class="wrap">
   <h1>Jarvis Privacy Policy</h1>
-  <p class="date">Last updated: 30 December 2026</p>
+  <p class="date">Last updated: 31 December 2026</p>
 
   <div class="short">
     <p><b>The short version</b></p>
@@ -35,6 +35,8 @@
           them on your PC.</li>
       <li>Jarvis does not read your Gmail, Drive, YouTube or contacts through Google sign-in, and it keeps no Google
           sign-in token.</li>
+      <li>If you record your face, the camera looks for a few seconds when somebody else may be at your PC. Its pictures
+          stay on your PC and are never sent to us, to Google or to anyone else (see 5).</li>
       <li>We, the developer, don't collect your data. The only thing that ever reaches us is your email address, and only
           if you press "Forgot?" on the lock, so that you can get a mail about it (see 3). No ads, no tracking, nothing
           is sold.</li>
@@ -83,7 +85,7 @@
   <ul>
     <li>Jarvis uses your microphone when you talk to it. While it waits for "Hey Jarvis", "Hey Ultron" or "Hey Lucia",
         only your PC listens and nothing is sent.</li>
-    <li>During a talk your voice goes to <b>Google Gemini</b>, which understands it and answers (see 7). It stops when you say
+    <li>During a talk your voice goes to <b>Google Gemini</b>, which understands it and answers (see 8). It stops when you say
         "stop listening", after a quiet minute, or when you turn the microphone off.</li>
     <li>Jarvis can also <b>begin a talk by itself</b>, a few times a day, and it speaks when a reminder is due. Then it listens for
         about half a minute, so that you can answer. In Settings you can choose how often, or never. While your PC is
@@ -97,11 +99,50 @@
         not a recording. Your recordings are not kept.</li>
     <li>If you have recorded your voice, your PC also <b>compares each sentence of a talk with it</b>, to notice when somebody else speaks.
         That person is asked who they are and is told nothing about you. The comparing happens on your PC only. Your
-        voiceprint gets better with your own sentences; of other people's voices nothing is kept. In Settings, under Security, you can
-        turn this off or delete your voiceprint.</li>
+        voiceprint gets better with your own sentences; of other people's voices nothing is kept, but what they said can be
+        kept as text (see 5). In Settings, under Security, you can turn this off or delete your voiceprint.</li>
   </ul>
 
-  <h2>5. What it remembers, and reminders</h2>
+  <h2>5. Your camera and your face (optional)</h2>
+  <p>Jarvis uses the camera only if you choose to record your face, in Settings, under Face. You don't need this to
+     use Jarvis. If you do it, this is what happens:</p>
+  <ul>
+    <li><b>What it is for:</b> to see whether it is you who is at the PC, and to show you afterwards if somebody else
+        was there. Jarvis doesn't try to find out who that is. Your face doesn't open the lock.</li>
+    <li><b>When the camera looks:</b> when you record or try your face in Settings; when a sentence, or a yes to
+        deleting, moving or shutting down, doesn't sound like you; at the first click, key or typed line in the app
+        after the PC was not used for ten minutes, or while somebody else may still be there; when you press "It's
+        me"; when it has a visitor to tell you about; and at the lock, after a wrong PIN, after "Hey Jarvis" in a
+        voice that isn't yours, or after "Forgot?".</li>
+    <li><b>For how long:</b> a few seconds, then it is off again. It is never on all day. In the app a small sign
+        shows that it is looking. At the lock there is no sign, only the light of your camera, if it has one. If
+        another program uses the camera, Jarvis leaves it alone.</li>
+    <li><b>What is kept of you:</b> a <b>faceprint</b>, on your PC. It is a list of numbers made from your face, not a
+        picture, and it gets better when the camera sees you again. The pictures themselves are looked at in the
+        memory of your PC and then thrown away.</li>
+    <li><b>What is kept of somebody else:</b> if they use the app without you, or try to open the lock, Jarvis keeps
+        <b>one picture</b> of them, with the time, what they said or typed, and how often they tried the lock. If the
+        camera sees nothing, only the rest is kept. No numbers of their face are kept. If Jarvis isn't sure who tried
+        the lock, the picture may be one of you; then "That was me" deletes it.</li>
+    <li><b>Where:</b> only on your PC, encrypted, so that only your Windows account can open it. Jarvis shows it to
+        you once it knows that it is you, and that you are alone. Then you delete it or save it. A saved picture is an
+        ordinary file in your Pictures folder, under "Ai Office". Without an answer it is deleted after 30 days, or
+        when you next open the app after that. What somebody else said also stands in the last lines of the talk for a
+        while (see 6).</li>
+    <li><b>What Google Gemini gets:</b> never a picture, and never the numbers of a face. So that your character can
+        tell you about a visitor, it gets when somebody was there, what they said and how often they tried the lock.
+        While somebody else talks to Jarvis, their voice and what they type go to Gemini as yours do (see 8).</li>
+    <li><b>Turning it off:</b> in Settings, under Face, you can turn off the looking, or only the pictures of other
+        people, and delete your faceprint. A picture of a visitor that still waits for your answer is deleted
+        separately: when Jarvis shows it to you, or after the 30 days. There you can also choose that the PC locks
+        itself when only somebody else is there; this is off at first.</li>
+    <li><b>Other people:</b> if others use your PC, please tell them that Jarvis may take a picture of them. In some
+        places the law asks for that.</li>
+  </ul>
+  <p>We never get any of this. Neither the pictures, nor the numbers, nor what a visitor said is written to the app's
+     log.</p>
+
+  <h2>6. What it remembers, and reminders</h2>
   <ul>
     <li>So that it knows you next time, Jarvis keeps what matters from your talks: for example your work, your family and
         friends, what you like and what you plan. It also keeps the last lines of the talk.</li>
@@ -121,7 +162,7 @@
         PC for about three hours.</li>
   </ul>
 
-  <h2>6. Things it does on your PC</h2>
+  <h2>7. Things it does on your PC</h2>
   <ul>
     <li>When you ask for it, Jarvis opens and closes apps, websites and folders, moves windows, changes the volume and the
         brightness, controls the music, takes a screenshot, tells you how your PC is doing, or shuts it down. It does this
@@ -139,14 +180,14 @@
     <li><b>Reading a file:</b> if you ask Jarvis to read a file, or ask something about what is in it (a PDF, a Word, Excel,
         PowerPoint or text file, or a picture), <b>the content of that one file is sent to Google Gemini</b> together with your question, with
         your own API key, to get the answer. Jarvis never does this by itself, and never with a file you didn't ask about.
-        On a free key Google may use this content to improve its products (see 7), so please think twice before you
+        On a free key Google may use this content to improve its products (see 8), so please think twice before you
         have very private papers read, such as an identity card or bank papers. Files that hold passwords or keys are not read,
         and a password that Jarvis finds in the text of another file is taken out before it is sent; on a picture or a scan it can't
         see that beforehand. Jarvis keeps the content in the memory of your PC until 15 minutes after your last question about it,
-        and doesn't save it. The last lines of a talk, with what was answered, are kept on your PC (see 5). What is in a file is never written to the app's log.</li>
+        and doesn't save it. The last lines of a talk, with what was answered, are kept on your PC (see 6). What is in a file is never written to the app's log.</li>
     <li><b>Making a file:</b> if you ask Jarvis to write a PDF, Word or Excel file (an application, a CV, a list of what you spent), Google
         Gemini writes the text, with your own API key. For that it gets your order, the last lines of the talk, the name you gave yourself, what
-        Jarvis remembers about you (see 5), and <b>the content of the files you name for it</b>, under the same rules as for reading. If you change the
+        Jarvis remembers about you (see 6), and <b>the content of the files you name for it</b>, under the same rules as for reading. If you change the
         file by talking, its text goes there again. If a file only becomes another kind, as it is (pictures into one PDF, PDFs
         joined, a Word file as a PDF), that normally happens on your PC and nothing is sent; only if your PC can't do it, for example to make a Word file
         of a PDF, Gemini gets the content to write it out. The finished file is saved on your PC only. What it was made of stays in the memory of your PC for 30 minutes, so
@@ -159,12 +200,13 @@
     <li>We never get any of this, and the names of your apps and your searches are not written to the app's log.</li>
   </ul>
 
-  <h2>7. Online services Jarvis uses</h2>
+  <h2>8. Online services Jarvis uses</h2>
   <p>Some answers need the internet. Then Jarvis sends only what the task needs:</p>
   <ul>
     <li><b>Google Gemini</b>, with your own API key: what you say (your voice) or type to Jarvis, and the context it
         needs, goes to Google to get the answer. The context includes what Jarvis remembers about you and your reminders
-        (see 5), and a file if you ask to have it read or to have something written from it (see 6). Google's
+        (see 6), a file if you ask to have it read or to have something written from it (see 7), and what somebody else said or tried at your PC while you
+        were away (see 5). Google's
         <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a> apply. On the free tier Google may use
         this content to improve its products, so please don't share private information with Jarvis on a free key.
         If you use an offline model on your PC (Ollama) instead, this text stays on your PC.</li>
@@ -175,7 +217,7 @@
         browser or app, under that service's own terms.</li>
   </ul>
 
-  <h2>8. Settings and keys</h2>
+  <h2>9. Settings and keys</h2>
   <ul>
     <li>What you enter during setup, such as the name Jarvis calls you and your character, is saved on your PC. The
         name you choose may be part of what Jarvis sends to the AI service when you talk to it.</li>
@@ -185,24 +227,25 @@
         never sent to the developer.</li>
   </ul>
 
-  <h2>9. What we don't do</h2>
+  <h2>10. What we don't do</h2>
   <ul>
     <li>No analytics, no ads, no tracking.</li>
     <li>No selling or sharing of your data.</li>
     <li>No Jarvis server that collects anything.</li>
   </ul>
 
-  <h2>10. Children</h2>
+  <h2>11. Children</h2>
   <p>Jarvis is not meant for children under 13.</p>
 
-  <h2>11. Deleting your data</h2>
-  <p>Sign out of Google in Jarvis, uninstall Jarvis, and delete the folder <code>%LOCALAPPDATA%\Jarvis</code>.
+  <h2>12. Deleting your data</h2>
+  <p>Sign out of Google in Jarvis, uninstall Jarvis, and delete the folder <code>%LOCALAPPDATA%\Jarvis</code>. Your voiceprint, your faceprint
+     and the pictures of visitors are in that folder. Pictures and files that you have saved elsewhere stay until you delete them.
      Keys can be removed in Windows Credential Manager (entries named "Jarvis").</p>
 
-  <h2>12. Changes to this policy</h2>
+  <h2>13. Changes to this policy</h2>
   <p>If Jarvis starts using your data in a new way, this page is updated first and the date at the top changes.</p>
 
-  <h2>13. Contact</h2>
+  <h2>14. Contact</h2>
   <p>Questions? Email <a href="mailto:aiassistants@gmail.com">aiassistants@gmail.com</a>.</p>
 
   <footer><a href="index.html">&larr; Jarvis home</a></footer>
