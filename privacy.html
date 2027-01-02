@@ -192,6 +192,25 @@
         joined, a Word file as a PDF), that normally happens on your PC and nothing is sent; only if your PC can't do it, for example to make a Word file
         of a PDF, Gemini gets the content to write it out. The finished file is saved on your PC only. What it was made of stays in the memory of your PC for 30 minutes, so
         that you can still change it, and goes earlier when the PC is locked. Neither its name nor its text is written to the app's log.</li>
+    <li><b>WhatsApp messages:</b> if you ask Jarvis to write to somebody on WhatsApp, it looks for that name in the WhatsApp app that is
+        installed and signed in on your PC, shows you the message, reads it out, and sends it only after your clear yes or your click on
+        "Send". It works in that app as you would do it by hand, and the message goes out under WhatsApp's own terms.
+        <b>Google Gemini gets</b> the name you said and the text of the message, because you say them in the talk; the name of the chat that was
+        found; if several chats fit, or only similar names are found, up to six of their names, so that it can ask which one you mean; and whether the
+        message has gone. For this it doesn't get your chats, the rest of your contacts, or what other people write to you. To do this, your PC reads what
+        WhatsApp shows in its window, for example the results of the search and the chat that is open; that isn't kept and isn't sent anywhere.
+        If you tell Jarvis who somebody is ("Ammi"), or choose a chat from a list, it keeps that name and the name of the chat on your PC, so that it
+        doesn't have to ask again. Names and messages are not written to the app's log; the last lines of the talk can contain them (see 6).</li>
+    <li><b>New WhatsApp messages:</b> so that Jarvis can tell you who has written to you, your PC looks at the notifications that WhatsApp gives to Windows
+        (only WhatsApp's, not those of other apps). If you ask for your new messages, it also looks at the list of chats in the WhatsApp app; for that, WhatsApp's
+        window can come to the front for about a second. No chat is opened for it, so nobody gets a blue tick because of Jarvis.
+        <b>Google Gemini gets</b> the names of the people who have written and how many messages there are, so that it can tell you. <b>What a message says it gets only
+        when you ask to hear it</b> ("what does it say?"): then the new messages of that person, or of up to three people, are sent there with your own API key
+        and read out to you. If you only ask to see them, they are shown on your screen and not sent. On a free key Google may use what it gets to improve its products
+        (see 8), and the people who wrote to you have not been asked, so please think twice before you have something very private read out. Jarvis keeps names and messages
+        only in the memory of your PC, for up to six hours and never longer than the app is open, and doesn't write them to a file or to the app's log (only a short fingerprint of each message it has told you about, from which the words can't be read, so that it doesn't tell you twice); the last lines of
+        the talk, with what was read out to you, are kept on your PC (see 6). While somebody else is beside you, Jarvis says only that something has come, and while the PC is locked nothing at all.
+        You can turn off that it tells you by itself: Settings, WhatsApp.</li>
     <li><b>The orb:</b> if you turn it on, a small orb at the edge of your screen shows what is being said while the app is minimized. It is
         only drawn on your screen, and screen sharing and recordings leave it out.</li>
     <li><b>Screenshots</b> are saved in your Pictures folder and stay on your PC. Jarvis doesn't send them anywhere.</li>
@@ -213,7 +232,7 @@
     <li><b>Web search:</b> when you ask for live information, the search words go to a search service.</li>
     <li><b>Voice of the replies:</b> the text of Jarvis's reply may be sent to an online text-to-speech service to
         make the spoken voice.</li>
-    <li><b>Apps and websites:</b> when Jarvis opens YouTube, WhatsApp or another site or app, that happens in your own
+    <li><b>Apps and websites:</b> when Jarvis opens YouTube, uses WhatsApp for you (see 7) or opens another site or app, that happens in your own
         browser or app, under that service's own terms.</li>
   </ul>
 
